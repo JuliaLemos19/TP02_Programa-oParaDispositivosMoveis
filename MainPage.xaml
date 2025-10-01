@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TarefasApp.MainPage"
+             Title="Lista de Tarefas">
+
+    <Grid RowDefinitions="*,Auto">
+        <ListView x:Name="TarefasListView"
+                  Grid.Row="0"
+                  ItemTapped="OnTarefaTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout Padding="10">
+                            <Label Text="{Binding Titulo}"
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding Descricao}"
+                                   FontSize="12" />
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Button Text="Adicionar Tarefa"
+                Grid.Row="1"
+                Clicked="OnAdicionarClicked"
+                Margin="10" />
+    </Grid>
+
+</ContentPage>
